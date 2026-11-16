@@ -22,8 +22,8 @@ function OpportunityDetails() {
             setError("");
 
             try {
-                const response = await fetch(
-                    `http://127.0.0.1:8000/opportunities/${id}`
+                const response = await fetch(`${API_URL}/opportunities/${id}`
+                    
                 );
 
                 if (!response.ok) {
@@ -97,224 +97,108 @@ function OpportunityDetails() {
                 {
                     method: "POST",
                     headers: {
-                        "Content-Type": "application/json",
+                        "Content-Type": "application.json",
                     },
                     body: JSON.stringify({
                         user_id: user.id,
                         opportunity_id: Number(id),
                         motivation: motivation.trim(),
-                    }),
+                    })
                 }
-            );
-
-           const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(
-                    data.detail || "Unable to submit your application."
-                );
-            }
-
-            setApplicationMessage(
-                "Your application has been submitted successfully!"
-            );
-            setMotivation("");
-        } catch (err) {
-            console.error("Error submitting application:", err);
-            setApplicationError(
-                err.message ||
-                "Unable to submit your application. Please try again."
-            );
-        } finally {
-            setSubmitting(false);
+            )
         }
-    };
 
-    if (loading) {
+    if (loading){
         return (
             <div className="opportunity-details-page">
-                <p className="details-message">
-                    Loading opportunity details...
-                </p>
+                <p className="details-message">Loading opportunity details...</p>
             </div>
         );
     }
 
-    if (error || !opportunity) {
+    if (error || ! opportunity) {
         return (
             <div className="opportunity-details-page">
-                <Link
-                    to="/opportunities"
-                    className="details-back-link"
-                >
-                    <FontAwesomeIcon icon={faArrowLeft} />
-                    {" "}Back to opportunities
+                <Link to="/opportunities" className="details-back-link">
+                <FontAwesomeIcon icon={faArrowLeft}/>
+                Back to opportunities
                 </Link>
 
                 <div className="details-message">
                     <h2>Opportunity unavailable</h2>
-                    <p>
-                        {error || "This opportunity could not be found."}
-                    </p>
+                    <p>{error || "This opportunity could not be found."}</p>
                 </div>
             </div>
+        
         );
     }
-
-    const skills = Array.isArray(opportunity.skills)
-        ? opportunity.skills
-        : typeof opportunity.skills === "string"
-            ? opportunity.skills
-                .split(",")
-                .map((skill) => skill.trim())
-                .filter(Boolean)
-            : [];
+    
+    const skills =Array.isArray(opportunity.skills) ? opportunity.skills : [];
 
     return (
         <div className="opportunity-details-page">
             <header className="details-header">
                 <Link to="/dashboard" className="details-logo">
-                    Link<span>U</span>
+                Link<span>U</span>
                 </Link>
 
-                <Link
-                    to="/opportunities"
-                    className="details-back-link"
-                >
-                    <FontAwesomeIcon icon={faArrowLeft} />
-                    {" "}Back to opportunities
+                <Link to="/opportunities" className="details-back-link">
+                <FontAwesomeIcon icon={faArrowLeft}/> Back to opportunities
                 </Link>
             </header>
 
             <main className="details-main">
-                <p className="details-eyebrow">
-                    OPPORTUNITY DETAILS
-                </p>
+                <p className="details-eyebrow">OPPORTUNITY DETAILS</p>
 
                 <section className="details-hero">
                     <div className="details-icon">
-                        <FontAwesomeIcon
-                            icon={
-                                opportunity.type === "Job"
-                                    ? faBriefcase
-                                    : faGraduationCap
-                            }
-                        />
+                        <FontAwesomeIcon icon={opportunity.type === "Job" ? faBriefcase: faGraduationCap}/>
                     </div>
-
                     <span className="details-type">
                         {opportunity.type}
                     </span>
 
                     <h1>{opportunity.title}</h1>
-
                     <p className="details-company">
                         <FontAwesomeIcon icon={faBuilding} />
                         {" "}{opportunity.company}
-                    </p>
+                        </p>
+                        
+                        <p className="details-location">
+                            <FontAwesomeIcon icon={faLocationDot} />
+                            {" "}{opportunity.location}
+                            </p>
 
-                    <p className="details-location">
-                        <FontAwesomeIcon icon={faLocationDot} />
-                        {" "}{opportunity.location}
-                    </p>
                 </section>
 
                 <section className="details-card">
                     <h2>About this opportunity</h2>
-
-                    <p className="details-description">
-                        {opportunity.description}
-                    </p>
-
-                    <h2>Skills and requirements</h2>
+                    <p className="details-description">{opportunity.description}</p>
+                    <h2>Skills and requiremennts</h2>
 
                     {skills.length > 0 ? (
                         <div className="details-skills">
                             {skills.map((skill) => (
                                 <span key={skill}>
-                                    <FontAwesomeIcon
-                                        icon={faCheckCircle}
-                                    />
+                                    <FontAwesomeIcon icon={faCheckCircle} />
                                     {" "}{skill}
                                 </span>
                             ))}
                         </div>
                     ) : (
-                        <p>No specific skills have been listed.</p>
+                        <p>No specific skills have been lised.</p>
                     )}
                 </section>
 
                 <section className="details-card application-card">
-                    <h2>Apply for this opportunity</h2>
+                    <h2>Interested in this opportunity?</h2>
+                    <p>Review the requirements and prepare your CV beforeapplying.</p>
 
-                    <p>
-                        Tell the opportunity provider why you are
-                        interested and what you hope to contribute.
-                    </p>
-
-                    <form
-                        className="application-form"
-                        onSubmit={handleApplicationSubmit}
-                    >
-                        <label htmlFor="motivation">
-                            Why are you interested?
-                        </label>
-
-                        <textarea
-                            id="motivation"
-                            name="motivation"
-                            value={motivation}
-                            onChange={(event) => {
-                                setMotivation(event.target.value);
-                                setApplicationError("");
-                                setApplicationMessage("");
-                            }}
-                            placeholder="Explain your interest, skills, and what you hope to learn..."
-                            rows={5}
-                            maxLength={2000}
-                            required
-                            disabled={submitting}
-                        />
-
-                        <p className="motivation-count">
-                            {motivation.length}/2000 characters
-                        </p>
-
-                        {applicationError && (
-                            <p className="application-error" role="alert">
-                                {applicationError}
-                            </p>
-                        )}
-
-                        {applicationMessage && (
-                            <p
-                                className="application-success"
-                                role="status"
-                            >
-                                {applicationMessage}
-                            </p>
-                        )}
-
-                        <button
-                            type="submit"
-                            className="application-submit-button"
-                            disabled={submitting}
-                        >
-                            <FontAwesomeIcon icon={faPaperPlane} />
-                            {" "}
-                            {submitting
-                                ? "Submitting..."
-                                : "Submit application"}
-                        </button>
-                    </form>
+                    <p className="application-note">Application links will be available when the opportunity provider supplies them.</p>
                 </section>
 
-                <Link
-                    to="/opportunities"
-                    className="details-return-button"
-                >
-                    <FontAwesomeIcon icon={faArrowLeft} />
-                    {" "}Browse opportunities
+                <Link to="/opportunities" className="details-return-button">
+                <FontAwesomeIcon icon={faArrowLeft}/> Browse for opportunities
                 </Link>
             </main>
         </div>

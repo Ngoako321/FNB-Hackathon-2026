@@ -4,6 +4,8 @@ import { faUser, faEnvelope, faLock, faArrowRight} from "@fortawesome/free-solid
 import "./Auth.css";
 import { useState } from "react";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 function Register() {
     const navigate = useNavigate();
 
@@ -22,7 +24,7 @@ function Register() {
         setLoading(true);
 
         try {
-            const response = await fetch("http://127.0.0.1:8000/register", {
+            const response = await fetch(`${API_URL}/register`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
