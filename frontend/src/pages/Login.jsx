@@ -1,8 +1,9 @@
 import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope, faLock, faArrowRight, } from "@fortawesome/free-solid-svg-icons";
-import "./Auth.css";
+import "../styles/Auth.css";
 import { useState } from "react";
+import API_URL from "../api";
 
 function Login() {
     const navigate = useNavigate();
@@ -21,7 +22,7 @@ function Login() {
 
         try {
             
-            const response = await fetch(`${import.meta.env.VITE_API_URL}/login`, {
+            const response = await fetch(`${API_URL}/login`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

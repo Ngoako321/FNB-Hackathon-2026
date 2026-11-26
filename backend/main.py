@@ -6,10 +6,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from pwdlib import PasswordHash
 from pydantic import BaseModel
-
-from database import Base, engine, SessionLocal
+from database import Base, engine, get_db
 from models import User, Opportunity, Application
-from schemas import UserRegister, UserResponse, UserLogin, MatchRequest, SkillsUpdate
+from schemas import (UserRegister, UserResponse, UserLogin, MatchRequest, SkillsUpdate)
 
 
 logging.basicConfig(level=logging.INFO)
@@ -35,15 +34,6 @@ Base.metadata.create_all(bind=engine)
 
 password_hash = PasswordHash.recommended()
 
-
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-
-
 @app.get("/")
 def home():
     return {
@@ -60,15 +50,10 @@ def health_check():
     }
 
 
-@app.post(
-    "/register",
-    response_model=UserResponse,
-    status_code=status.HTTP_201_CREATED,
-)
-def register_user(
-    user_data: UserRegister,
-    db: Session = Depends(get_db),
-):
+@app.post("/register", response_model=UserResponse,
+          status_code=status.HTTP_201_CREATED,)
+
+def register_user(user_data: UserRegister, db: Session = Depends(get_db),):
     try:
         start = time.perf_counter()
 
@@ -353,8 +338,12 @@ def apply_for_opportunity(
 
 
 @app.get("/applications")
-def get_applications(db: Session = Depends(get_db)):
-    applications = db.query(Application).all()
+def get_applications(user_id: int,db: Session = Depends(get_db),):
+
+    applications = (
+        db.query(Application)
+        .filter(Application.user_id == user_id).all()
+    )
 
     return [
         {
@@ -370,10 +359,8 @@ def get_applications(db: Session = Depends(get_db)):
 
 
 @app.post("/match-opportunities")
-def match_opportunities(
-    request: MatchRequest,
-    db: Session = Depends(get_db),
-):
+def match_opportunities(request: MatchRequest, db: Session = Depends(get_db),):
+
     opportunities = db.query(Opportunity).all()
 
     user_skills = {

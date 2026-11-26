@@ -4,15 +4,14 @@ from database import engine
 try:
     with engine.connect() as connection:
         result = connection.execute(
-            text("SELECT current_database(), version()")
+            text("SELECT DATABASE(), VERSION()")
         )
 
         row = result.fetchone()
 
         print("Database connection successful!")
-        print("Database:" ,row[0])
-        print("PostgreSQL version:", row[1])
-
+        print("Database:", row[0])
+        print("MySQL version:", row[1])
 
 except Exception as error:
     print("Database connection failed.")

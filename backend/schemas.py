@@ -1,27 +1,27 @@
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr
 
 class UserRegister(BaseModel):
-    full_name: str = Field(min_length=2, max_length=100)
+    full_name: str
     email: EmailStr
-    password: str = Field(min_length=8, max_length=128)
+    password: str
+
 
 
 class UserResponse(BaseModel):
-    id: int 
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
     full_name: str
     email: EmailStr
 
-
-    class Config:
-        from_attributes = True
 
 class UserLogin(BaseModel):
     email: EmailStr
     password: str
 
-class MatchRequest(BaseModel):
-    skills: list[str] = Field(min_length=1)
 
+class MatchRequest(BaseModel):
+    skills: list[str]
 
 class SkillsUpdate(BaseModel):
-    skills: list[str] = Field(min_length=1)
+    skills: list[str]

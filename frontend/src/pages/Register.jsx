@@ -1,10 +1,9 @@
 import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUser, faEnvelope, faLock, faArrowRight} from "@fortawesome/free-solid-svg-icons";
-import "./Auth.css";
+import "../styles/Auth.css";
 import { useState } from "react";
-
-const API_URL = import.meta.env.VITE_API_URL;
+import API_URL from "../api";
 
 function Register() {
     const navigate = useNavigate();

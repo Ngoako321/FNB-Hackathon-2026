@@ -1,10 +1,9 @@
-
 #environment variables and secrets
 .env
 .env.*
 !.env.example
 
-# python cache files
+#python cache files
 __pycache__/
 *.py[cod]
 *$py.class
@@ -14,7 +13,7 @@ venv/
 .venv/
 env/
 
-# Testing and coverage
+# testing and coverage
 .pytest_cache/
 .coverage
 htmlcov/

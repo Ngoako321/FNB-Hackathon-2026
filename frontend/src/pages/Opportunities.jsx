@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {faBriefcase,faGraduationCap,faMagnifyingGlass,faArrowRight,faArrowLeft,faLocationDot,
-} from "@fortawesome/free-solid-svg-icons";
-import "./Opportunities.css";
+import {faBriefcase,faGraduationCap,faMagnifyingGlass,faArrowRight,faArrowLeft,faLocationDot, } from "@fortawesome/free-solid-svg-icons";
+import "../styles/Opportunities.css";
+import API_URL from "../api";
 
 function Opportunities() {
     const navigate = useNavigate();
@@ -18,7 +18,7 @@ function Opportunities() {
     useEffect(() => {
         const fetchOpportunities = async () => {
             try {
-                const response = await fetch(`${import.meta.env.VITE_API_URL}/opportunities`);
+                const response = await fetch(`${API_URL}/opportunities`);
 
                 if (!response.ok) {
                     throw new Error("Could not load opportunities.");
